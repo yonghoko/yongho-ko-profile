@@ -49,7 +49,7 @@ test("Dangin Fays keeps its existing photo and requested price range", () => {
 
 test("every existing wine has three distinct food suggestions", () => {
   const { wines } = loadData("wines");
-  assert.equal(wines.length, 107);
+  assert.equal(wines.length, 110);
   for (const wine of wines) {
     assert.equal(wine.pairings?.length, 3, wine.name);
     assert.equal(new Set(wine.pairings).size, 3, wine.name);
@@ -92,7 +92,7 @@ test("September additions use the supplied photos without duplicate sake or inve
     assert.ok(readFileSync(new URL(`../public${matches[0].image}`, import.meta.url)).length > 0);
     assert.equal(prefixedDrinks.find(item => item.slug === slug).image, `/yongho-ko-profile/drinks/${slug}.${extension}`);
   }
-  assert.ok(drinks.filter(item => !jpgSlugs.has(item.slug)).every(item => item.image.endsWith(".webp")));
+  assert.ok(drinks.filter(item => !jpgSlugs.has(item.slug) && item.slug !== "old-smuggler-blended-scotch-whisky").every(item => item.image.endsWith(".webp")));
 });
 
 test("pairings distinguish white Cabernet, sweet wines, and Chardonnay styles", () => {

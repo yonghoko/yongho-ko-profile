@@ -131,11 +131,11 @@ test("home research threads feature three distinct non-MDPI lead-author top-rank
   }
 });
 
-test("Wine Notes renders the complete 107-wine collection and original image bindings", () => {
+test("Wine Notes renders the complete 110-wine collection and original image bindings", () => {
   const { wines } = loadModule("data/wines.ts");
   const Page = loadModule("app/wine/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
-  assert.equal(wines.length, 107);
+  assert.equal(wines.length, 110);
   for (const wine of wines) {
     assert.ok(html.includes(escapeText(wine.name)), `Missing wine name: ${wine.name}`);
     assert.ok(html.includes(`src="${escapeText(wine.image)}"`), `Missing wine photo: ${wine.name}`);
@@ -198,11 +198,11 @@ test("wine navigation still integrates with browser Back and keyboard navigation
   assert.ok(strings.has("name") && strings.has("pairing"));
 });
 
-test("Beyond Wine preserves all 29 names, full descriptions, categories, and photos", () => {
+test("Beyond Wine preserves all 30 names, full descriptions, categories, and photos", () => {
   const { drinks } = loadModule("data/drinks.ts");
   const Page = loadModule("app/wine/beyond/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
-  assert.equal(drinks.length, 29);
+  assert.equal(drinks.length, 30);
   for (const drink of drinks) {
     for (const value of [drink.name, drink.description, drink.category]) assert.ok(html.includes(escapeText(value)), `${drink.slug}: ${value}`);
     assert.ok(html.includes(`src="${escapeText(drink.image)}"`), drink.slug);

@@ -127,4 +127,15 @@ local("saint-estephe-de-calon-segur-2018","Saint-Estèphe de Calon-Ségur 2018",
 // https://www.wine21.com/13_search/wine_view.html?Idx=155240 (peach/apricot, KRW 62,000)
 // https://business.veluga.kr/drink/16056/17031/ (citrus)
 local("steinmuhle-riesling-feinherb","Steinmühle Riesling Feinherb",{country:"독일",region:"Rheinhessen",grapes:["Riesling"],price:"6-7만원",aromas:["복숭아","살구","시트러스"],palate:"은은한 단맛, 산뜻한 산도와 과실감",pairings:["돼지고기 구이","새우구이","매콤한 닭고기 요리"]}),
+// Product profiles checked 2026-12-03; tasting descriptors are not personal reviews.
+// https://www.vivino.com/en/san-marzano-f-negroamaro/w/1136168
+// Listed USD 32.65 x KRW 1,500 = KRW 48,975; bottle vintage not visible.
+local("san-marzano-f-negroamaro","San Marzano F Negroamaro",{country:"이탈리아",region:"Puglia · Salento",producer:"San Marzano",grapes:["Negroamaro"],price:"4-5만원",aromas:["자두","블랙베리","체리 잼","바닐라","초콜릿"],palate:"풀바디, 농축된 과실감과 부드러운 탄닌, 긴 여운",pairings:["소고기 스테이크","양갈비","라구 파스타"]}),
+// https://www.vivino.com/fr/remoissenet-pere-fils-bourgogne-renommee-blanc/w/1164838
+// Vintage 2021 is visible on the bottle; aromas refer to the product-wide Vivino profile.
+local("remoissenet-bourgogne-renommee-blanc-2021","Remoissenet Père & Fils Bourgogne Renommée Blanc 2021",{vintage:2021,country:"프랑스",region:"Bourgogne",producer:"Remoissenet Père & Fils",grapes:["Chardonnay"],aromas:["버터","오크","사과","레몬","미네랄"],palate:"드라이, 시트러스의 산뜻함과 크리미한 질감",pairings:["새우구이","크림 파스타","연어구이"]}),
+// https://www.vivino.com/en/west-wilder-cabernet-sauvignon/w/9420498 (grape, region, pairings)
+// https://view.asiae.co.kr/en/article/2023060711202012326 (product aromas)
+// https://www.wine21.com/13_search/wine_view.html?Idx=168129 (KRW 9,000 / 250 mL)
+local("west-wilder-cabernet-sauvignon","West+Wilder Cabernet Sauvignon",{country:"미국",region:"California",producer:"West+Wilder",grapes:["Cabernet Sauvignon"],price:"1만원 미만 (250mL)",aromas:["잘 익은 체리","블랙베리"],palate:"드라이, 잘 익은 체리와 블랙베리 중심의 과실감",pairings:["소고기 스테이크","양갈비","로스트 치킨"]}),
 ];

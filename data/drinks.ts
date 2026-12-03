@@ -197,4 +197,12 @@ export const drinks: DrinkNote[] = [
     "니가타 아사히주조의 쿠보타 센쥬 준마이긴죠. 은은하고 산뜻한 향에 쌀의 감칠맛, 부드럽고 드라이한 질감이 어우러진다. 차갑게 마시면 산미와 깔끔한 마무리가 돋보이며, 새우와 아스파라거스를 넣은 바질 파스타와도 잘 어울린다.",
     "jpg",
   ),
+  // https://www.shawross.com/portfolio-of-products/spirits/old-smuggler-scotch-whisky/
+  drink(
+    "old-smuggler-blended-scotch-whisky",
+    "Old Smuggler Blended Scotch Whisky",
+    "위스키",
+    "스코틀랜드의 블렌디드 스카치 위스키. 토피와 캐러멜, 은은한 훈연 향이 어우러지고, 부드러운 질감 뒤로 가벼운 향신료와 오크 풍미가 남는다.",
+    "jpg",
+  ),
 ];
