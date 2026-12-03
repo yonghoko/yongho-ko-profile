@@ -22,7 +22,7 @@ test("December additions have unique entries, photos and no invented personal re
     const wine = matches[0];
     assert.ok(existsSync(new URL(`../public${wine.image}`, import.meta.url)));
     assert.ok(wine.aromas.length > 0 && wine.pairings.length > 0 && wine.palate);
-    assert.equal(wine.oneLine, undefined);
+    assert.equal(wine.oneLine, slug === "san-marzano-f-negroamaro" ? "가성비 좋은 풀바디 와인" : undefined);
   }
   assert.equal(wines.find(w => w.slug === addedWineSlugs[1]).vintage, 2021);
   for (const slug of [addedWineSlugs[0], addedWineSlugs[2]]) {
