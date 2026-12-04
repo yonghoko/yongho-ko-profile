@@ -245,7 +245,8 @@ test("IEICE uses the existing journal format without private payment or submissi
   assert.equal(underReviewJournalCount, 7);
   const item = journals.find(item => item.venue.startsWith("IEICE Transactions"));
   assert.ok(item);
-  assert.equal(item.venue, "IEICE Transactions on Information and Systems, Early Access");
+  assert.equal(item.venue, "IEICE Transactions on Information and Systems, E110-D(6), June (게재 예정)");
+  assert.equal(item.year, "2027");
   assert.equal(item.role, "First Author");
   assert.equal(item.quartile, "Q4");
   assert.equal(item.href, "");
