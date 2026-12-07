@@ -282,6 +282,17 @@ test("CV retains all selected conference records and the full archive route", ()
   }
 });
 
+test("historical journal quartiles use JCR available at publication, not current SJR", () => {
+  const { journalQuartiles } = loadModule("app/cv/publication-data.ts");
+  for (const [doi, expected] of [
+    ["10.1109/ACCESS.2018.2856368", "Q1"],
+    ["10.3390/s21062057", "Q1"],
+    ["10.3966/160792642020012101021", "Q4"],
+    ["10.3390/app14219726", "Q1"],
+    ["10.3390/app142311152", "Q1"],
+  ]) assert.equal(journalQuartiles[`https://doi.org/${doi}`], expected, doi);
+});
+
 test("IEICE uses the existing journal format without private payment or submission metadata", () => {
   const { journals, underReviewJournalCount } = loadModule("app/cv/publication-data.ts");
   assert.equal(journals.length, 18);

@@ -33,12 +33,12 @@ export const journalQuartiles: Record<string, "Q1" | "Q2" | "Q3" | "Q4" | "Q1 To
   "https://doi.org/10.32604/cmes.2025.072611": "Q1",
   "https://doi.org/10.3390/s25196144": "Q2",
   "https://doi.org/10.3390/s24247979": "Q2",
-  "https://doi.org/10.3390/app14219726": "Q2",
-  "https://doi.org/10.3390/app142311152": "Q2",
+  "https://doi.org/10.3390/app14219726": "Q1",
+  "https://doi.org/10.3390/app142311152": "Q1",
   "https://doi.org/10.3390/s23239504": "Q2",
-  "https://doi.org/10.3390/s21062057": "Q2",
-  "https://doi.org/10.3966/160792642020012101021": "Q3",
-  "https://doi.org/10.1109/ACCESS.2018.2856368": "Q2",
+  "https://doi.org/10.3390/s21062057": "Q1",
+  "https://doi.org/10.3966/160792642020012101021": "Q4",
+  "https://doi.org/10.1109/ACCESS.2018.2856368": "Q1",
 };
 
 export const underReviewJournalCount = 7;
