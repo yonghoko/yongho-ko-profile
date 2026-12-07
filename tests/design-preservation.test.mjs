@@ -102,7 +102,11 @@ test("home selected papers retain the first three and feature the lead-authored 
   assert.ok(selectedPapers.every(item => item.role === "First Author"));
   const html = renderToStaticMarkup(React.createElement(Home));
   assert.ok(html.includes(escapeText(selectedPapers[3].title)));
-  assert.ok(html.includes("IEEE Consumer Electronics Magazine, Early Access"));
+  assert.equal(selectedPapers[3].year, "2027");
+  assert.equal(selectedPapers[3].title, "Inside 5G IoT Remote SIM Provisioning: Security Gaps and Efficiency Tradeoffs");
+  assert.equal(selectedPapers[3].venue, "IEEE Consumer Electronics Magazine, 16(1), 139–152, January/February");
+  assert.ok(html.includes(selectedPapers[3].venue));
+  assert.ok(!html.includes("IEEE Consumer Electronics Magazine, Early Access"));
   assert.ok(!html.includes("https://doi.org/10.3390/s24247979"));
   const CV = loadModule("app/cv/page.tsx").default;
   assert.ok(renderToStaticMarkup(React.createElement(CV)).includes("https://doi.org/10.3390/s24247979"));
