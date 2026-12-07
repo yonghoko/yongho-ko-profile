@@ -108,6 +108,7 @@ export default function Home() {
 
           <section className="cv-sec" id="publications"><h2>SCI Journal Articles <small><a className="ext" href="https://scholar.google.co.kr/citations?user=dybtsxwAAAAJ" target="_blank" rel="noreferrer">Google Scholar에서 전체 보기</a></small></h2>
             <JournalArticles items={journalArticles} />
+            <p className="meta">JCR Rank: 게재 시점 기준</p>
             <p className="under-review"><span>UNDER REVIEW</span> SCI(E) 논문 {underReviewJournalCount}편 심사 중</p>
           </section>
 
