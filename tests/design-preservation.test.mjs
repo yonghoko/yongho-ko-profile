@@ -228,7 +228,7 @@ test("Beyond Wine preserves all 30 names, full descriptions, categories, and pho
   }
 });
 
-test("full publication archive preserves all 19 records and links paper titles only when DOI exists", () => {
+test("full publication archive preserves all 19 records and only links verified DOI or abstract targets", () => {
   const { conferencePublications } = loadModule("data/conference-publications.ts");
   const Page = loadModule("app/publications/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
@@ -240,7 +240,32 @@ test("full publication archive preserves all 19 records and links paper titles o
     }
     const titleLinks = links.filter(link => link[2].replace(/<[^>]*>/g, "").includes(escapeText(publication.title)));
     if (publication.doi) assert.ok(titleLinks.some(link => link[1].includes(`href="${escapeText(publication.doi)}"`)), publication.title);
-    else assert.equal(titleLinks.length, 0, `Non-DOI publication should not be linked: ${publication.title}`);
+    else if (publication.abstractUrl) assert.ok(titleLinks.some(link => link[1].includes(`href="${escapeText(publication.abstractUrl)}"`)), publication.title);
+    else assert.equal(titleLinks.length, 0, `Publication without a verified target should not be linked: ${publication.title}`);
+  }
+});
+
+test("MobiSec 2025 abstracts retain distinct anchors across archive, CV and award", () => {
+  const { conferencePublications, mobisec2025Abstracts } = loadModule("data/conference-publications.ts");
+  assert.equal(mobisec2025Abstracts.hybrid, "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301386");
+  assert.equal(mobisec2025Abstracts.tls, "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301446");
+  assert.equal(conferencePublications.filter(item => item.abstractUrl).length, 2);
+  for (const [title, url] of [
+    ["A Hybrid EDHOC Protocol", mobisec2025Abstracts.hybrid],
+    ["Unified Formal Verification of Security Requirements in the TLS Family", mobisec2025Abstracts.tls],
+  ]) {
+    const item = conferencePublications.find(item => item.title === title);
+    assert.equal(item.abstractUrl, url);
+    assert.equal(item.doi, undefined);
+    for (const page of ["app/publications/page.tsx", "app/cv/page.tsx"]) {
+      const Page = loadModule(page).default;
+      const html = renderToStaticMarkup(React.createElement(Page));
+      assert.ok(html.includes(`href="${url}"`), `${page}: ${title}`);
+      assert.ok(!html.includes("mobisec2025/programbook/"));
+      if (title === "A Hybrid EDHOC Protocol" && page === "app/cv/page.tsx") {
+        assert.ok(html.includes(`class="award-paper" href="${url}"`));
+      }
+    }
   }
 });
 

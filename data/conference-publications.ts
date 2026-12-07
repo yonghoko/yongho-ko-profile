@@ -6,7 +6,13 @@ export type ConferencePublication = {
   role: "First Author" | "Co-author";
   details?: string;
   doi?: string;
+  abstractUrl?: string;
   selected?: boolean;
+};
+
+export const mobisec2025Abstracts = {
+  hybrid: "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301386",
+  tls: "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301446",
 };
 
 export const conferencePublications: ConferencePublication[] = [
@@ -36,6 +42,7 @@ export const conferencePublications: ConferencePublication[] = [
     date: "2025-12-16",
     role: "First Author",
     title: "Unified Formal Verification of Security Requirements in the TLS Family",
+    abstractUrl: mobisec2025Abstracts.tls,
     authors: "Yongho Ko, Hoseok Kwon, Ilsun You",
     venue: "The 9th International Conference on Mobile Internet Security (MobiSec 2025)",
     selected: true,
@@ -44,6 +51,7 @@ export const conferencePublications: ConferencePublication[] = [
     date: "2025-12-16",
     role: "Co-author",
     title: "A Hybrid EDHOC Protocol",
+    abstractUrl: mobisec2025Abstracts.hybrid,
     authors: "SeongHan Shin, Adi Panca Saputra Iskandar, Yongho Ko, Ilsun You",
     venue: "The 9th International Conference on Mobile Internet Security (MobiSec 2025)",
   },
