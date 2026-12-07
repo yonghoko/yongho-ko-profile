@@ -24,7 +24,7 @@ export const journals: Publication[] = [
 export const journalQuartiles: Record<string, "Q1" | "Q2" | "Q3" | "Q4" | "Q1 Top 5%"> = {
   "https://doi.org/10.1109/JIOT.2026.3678536": "Q1 Top 5%",
   "https://doi.org/10.1109/TCE.2026.3686773": "Q1 Top 5%",
-  "https://doi.org/10.1109/MCE.2026.3723065": "Q2",
+  "https://doi.org/10.1109/MCE.2026.3723065": "Q1",
   "https://doi.org/10.3390/s26154683": "Q2",
   "https://doi.org/10.3390/app16010508": "Q2",
   "https://doi.org/10.1109/TCE.2025.3647712": "Q1 Top 5%",

@@ -112,6 +112,21 @@ test("home selected papers retain the first three and feature the lead-authored 
   assert.ok(renderToStaticMarkup(React.createElement(CV)).includes("https://doi.org/10.3390/s24247979"));
 });
 
+test("IEEE MCE article shows Q1 on both home and CV without a Top 5% claim", () => {
+  const doi = "https://doi.org/10.1109/MCE.2026.3723065";
+  const { journalQuartiles } = loadModule("app/cv/publication-data.ts");
+  assert.equal(journalQuartiles[doi], "Q1");
+  for (const page of ["app/page.tsx", "app/cv/page.tsx"]) {
+    const Page = loadModule(page).default;
+    const html = renderToStaticMarkup(React.createElement(Page));
+    const record = html.split('<li class="pub">').find(part => part.includes(`href="${doi}"`))?.split("</li>")[0];
+    assert.ok(record, `${page} must contain the IEEE MCE article`);
+    assert.ok(record.includes('<span class="quartile-badge">Q1</span>'));
+    assert.ok(!record.includes('>Q2</span>'));
+    assert.ok(!record.includes('top-five'));
+  }
+});
+
 test("home research threads feature three distinct non-MDPI lead-author top-ranked papers", () => {
   const Home = loadModule("app/page.tsx").default;
   const { journals, journalQuartiles } = loadModule("app/cv/publication-data.ts");
