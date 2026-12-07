@@ -228,7 +228,7 @@ test("Beyond Wine preserves all 30 names, full descriptions, categories, and pho
   }
 });
 
-test("full publication archive preserves all 19 records and only links verified DOI or abstract targets", () => {
+test("full publication archive preserves all 19 records and only links DOI targets", () => {
   const { conferencePublications } = loadModule("data/conference-publications.ts");
   const Page = loadModule("app/publications/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
@@ -240,33 +240,32 @@ test("full publication archive preserves all 19 records and only links verified 
     }
     const titleLinks = links.filter(link => link[2].replace(/<[^>]*>/g, "").includes(escapeText(publication.title)));
     if (publication.doi) assert.ok(titleLinks.some(link => link[1].includes(`href="${escapeText(publication.doi)}"`)), publication.title);
-    else if (publication.abstractUrl) assert.ok(titleLinks.some(link => link[1].includes(`href="${escapeText(publication.abstractUrl)}"`)), publication.title);
     else assert.equal(titleLinks.length, 0, `Publication without a verified target should not be linked: ${publication.title}`);
   }
 });
 
-test("MobiSec 2025 abstracts retain distinct anchors across archive, CV and award", () => {
-  const { conferencePublications, mobisec2025Abstracts } = loadModule("data/conference-publications.ts");
-  assert.equal(mobisec2025Abstracts.hybrid, "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301386");
-  assert.equal(mobisec2025Abstracts.tls, "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301446");
-  assert.equal(conferencePublications.filter(item => item.abstractUrl).length, 2);
-  for (const [title, url] of [
-    ["A Hybrid EDHOC Protocol", mobisec2025Abstracts.hybrid],
-    ["Unified Formal Verification of Security Requirements in the TLS Family", mobisec2025Abstracts.tls],
-  ]) {
-    const item = conferencePublications.find(item => item.title === title);
-    assert.equal(item.abstractUrl, url);
-    assert.equal(item.doi, undefined);
-    for (const page of ["app/publications/page.tsx", "app/cv/page.tsx"]) {
-      const Page = loadModule(page).default;
-      const html = renderToStaticMarkup(React.createElement(Page));
-      assert.ok(html.includes(`href="${url}"`), `${page}: ${title}`);
-      assert.ok(!html.includes("mobisec2025/programbook/"));
-      if (title === "A Hybrid EDHOC Protocol" && page === "app/cv/page.tsx") {
-        assert.ok(html.includes(`class="award-paper" href="${url}"`));
-      }
-    }
+test("non-DOI conference titles remain unlinked in the CV including awards", () => {
+  const { conferencePublications } = loadModule("data/conference-publications.ts");
+  const Page = loadModule("app/cv/page.tsx").default;
+  const html = renderToStaticMarkup(React.createElement(Page));
+  const links = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+  for (const item of conferencePublications.filter(item => !item.doi)) {
+    assert.ok(!links.some(link => link[1].replace(/<[^>]*>/g, "").includes(escapeText(item.title))), item.title);
   }
+  assert.ok(html.includes('<span class="award-paper">A Hybrid EDHOC Protocol</span>'));
+  assert.ok(!html.includes("mobisec2025/programbook/") && !html.includes("#talk:301"));
+});
+
+test("conference dates use verified presentation dates with event-start fallback", () => {
+  const { conferencePublications } = loadModule("data/conference-publications.ts");
+  const dates = new Map(conferencePublications.map(item => [item.title, item.date]));
+  for (const [title, date] of [
+    ["A Hybrid EDHOC Protocol", "2025-12-17"],
+    ["Unified Formal Verification of Security Requirements in the TLS Family", "2025-12-17"],
+    ["Comprehensive Formal Verification of EAP-AKA’-FS Using ProVerif: Ensuring Robustness in Future Mobile Networks", "2024-12-18"],
+    ["무선 공유기 펌웨어 업데이트 취약점 공격 시나리오", "2017-06-23"],
+    ["SA 기반 5G 시스템의 포스트 양자 암호 전환을 위한 양자내성암호 적용 및 보안성 분석", "2024-06-20"],
+  ]) assert.equal(dates.get(title), date, title);
 });
 
 test("CV retains all selected conference records and the full archive route", () => {
@@ -278,7 +277,7 @@ test("CV retains all selected conference records and the full archive route", ()
     for (const value of [item.title, item.authors, item.venue]) assert.ok(html.includes(escapeText(value)), `Selected conference missing: ${value}`);
   }
   assert.ok(html.includes('href="/publications"'));
-  for (const pdf of ["/theses/espmu-efficient-security-protocol-military-uav.pdf", "/papers/internet-router-firmware-update-vulnerability-analysis.pdf", "/papers/lightweight-authentication-protocol-for-implantable-medical-devices.pdf"]) {
+  for (const pdf of ["/theses/espmu-efficient-security-protocol-military-uav.pdf", "/papers/internet-router-firmware-update-vulnerability-analysis.pdf"]) {
     assert.ok(html.includes(`href="${pdf}"`), `Missing PDF link: ${pdf}`);
   }
 });

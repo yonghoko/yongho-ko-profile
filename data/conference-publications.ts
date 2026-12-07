@@ -6,13 +6,7 @@ export type ConferencePublication = {
   role: "First Author" | "Co-author";
   details?: string;
   doi?: string;
-  abstractUrl?: string;
   selected?: boolean;
-};
-
-export const mobisec2025Abstracts = {
-  hybrid: "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301386",
-  tls: "https://easychair.org/smart-program/MobiSec2025/2025-12-17.html#talk:301446",
 };
 
 export const conferencePublications: ConferencePublication[] = [
@@ -39,19 +33,17 @@ export const conferencePublications: ConferencePublication[] = [
     venue: "제9회 5G보안워크숍",
   },
   {
-    date: "2025-12-16",
+    date: "2025-12-17",
     role: "First Author",
     title: "Unified Formal Verification of Security Requirements in the TLS Family",
-    abstractUrl: mobisec2025Abstracts.tls,
     authors: "Yongho Ko, Hoseok Kwon, Ilsun You",
     venue: "The 9th International Conference on Mobile Internet Security (MobiSec 2025)",
     selected: true,
   },
   {
-    date: "2025-12-16",
+    date: "2025-12-17",
     role: "Co-author",
     title: "A Hybrid EDHOC Protocol",
-    abstractUrl: mobisec2025Abstracts.hybrid,
     authors: "SeongHan Shin, Adi Panca Saputra Iskandar, Yongho Ko, Ilsun You",
     venue: "The 9th International Conference on Mobile Internet Security (MobiSec 2025)",
   },
@@ -80,7 +72,7 @@ export const conferencePublications: ConferencePublication[] = [
     venue: "Conference on Information Security and Cryptography–Summer 2025 (CISC-S 2025)",
   },
   {
-    date: "2024-12-17",
+    date: "2024-12-18",
     role: "Co-author",
     title: "Comprehensive Formal Verification of EAP-AKA’-FS Using ProVerif: Ensuring Robustness in Future Mobile Networks",
     authors: "SeongHan Shin, Yongho Ko, Ilsun You",
@@ -94,7 +86,7 @@ export const conferencePublications: ConferencePublication[] = [
     venue: "The 25th World Conference on Information Security Applications (WISA 2024)",
   },
   {
-    date: "2024-06-21",
+    date: "2024-06-20",
     role: "Co-author",
     title: "SA 기반 5G 시스템의 포스트 양자 암호 전환을 위한 양자내성암호 적용 및 보안성 분석",
     authors: "오지언, 우창현, 박영신, 고용호, 유일선",
@@ -146,7 +138,7 @@ export const conferencePublications: ConferencePublication[] = [
     venue: "The 7th Workshop on Convergent and Smart Media Systems (CSMS 2017)",
   },
   {
-    date: "2017-06-22",
+    date: "2017-06-23",
     role: "Co-author",
     title: "무선 공유기 펌웨어 업데이트 취약점 공격 시나리오",
     authors: "이재헌, 고용호, 김창훈, 송유정, 유일선",

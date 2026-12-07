@@ -29,7 +29,7 @@ test("projects contain only public display fields and year-level periods", () =>
 
 test("conference data contains only displayed fields and selection metadata", () => {
   const { conferencePublications } = loadData("conference-publications");
-  const allowed = new Set(["date", "title", "authors", "venue", "role", "details", "doi", "abstractUrl", "selected"]);
+  const allowed = new Set(["date", "title", "authors", "venue", "role", "details", "doi", "selected"]);
   for (const publication of conferencePublications) {
     for (const key of Object.keys(publication)) assert.ok(allowed.has(key), `Unexpected field: ${key}`);
   }
