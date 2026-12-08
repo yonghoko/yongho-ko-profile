@@ -150,11 +150,11 @@ test("home research threads feature three distinct non-MDPI lead-author top-rank
   }
 });
 
-test("Wine Notes renders the complete 110-wine collection and original image bindings", () => {
+test("Wine Notes renders the complete 111-wine collection and original image bindings", () => {
   const { wines } = loadModule("data/wines.ts");
   const Page = loadModule("app/wine/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
-  assert.equal(wines.length, 110);
+  assert.equal(wines.length, 111);
   for (const wine of wines) {
     assert.ok(html.includes(escapeText(wine.name)), `Missing wine name: ${wine.name}`);
     assert.ok(html.includes(`src="${escapeText(wine.image)}"`), `Missing wine photo: ${wine.name}`);

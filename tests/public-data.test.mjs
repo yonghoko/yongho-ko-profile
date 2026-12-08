@@ -49,8 +49,9 @@ test("Dangin Fays keeps its existing photo and requested price range", () => {
 
 test("every existing wine has three distinct food suggestions", () => {
   const { wines } = loadData("wines");
-  assert.equal(wines.length, 110);
-  for (const wine of wines) {
+  const existingWines = wines.filter(wine => wine.slug !== "carpineto-chianti-classico-riserva-1993");
+  assert.equal(existingWines.length, 110);
+  for (const wine of existingWines) {
     assert.equal(wine.pairings?.length, 3, wine.name);
     assert.equal(new Set(wine.pairings).size, 3, wine.name);
     assert.ok(wine.pairings.every((food) => typeof food === "string" && food.trim()), wine.name);

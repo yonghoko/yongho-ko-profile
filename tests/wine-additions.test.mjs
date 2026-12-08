@@ -12,6 +12,15 @@ function load(name) {
   return context.exports[name];
 }
 const wines = load("wines");
+test("1993 Carpineto has only its photo, name and planned tasting note", () => {
+  const matches = wines.filter(wine => wine.slug === "carpineto-chianti-classico-riserva-1993");
+  assert.equal(matches.length, 1);
+  const wine = matches[0];
+  assert.equal(wine.name, "Carpineto Chianti Classico Riserva 1993");
+  assert.equal(wine.oneLine, "시음 예정");
+  assert.deepEqual(Object.keys(wine).sort(), ["image", "name", "oneLine", "slug"]);
+  assert.ok(existsSync(new URL(`../public${wine.image}`, import.meta.url)));
+});
 const drinks = load("drinks");
 const addedWineSlugs = ["san-marzano-f-negroamaro", "remoissenet-bourgogne-renommee-blanc-2021", "west-wilder-cabernet-sauvignon"];
 
