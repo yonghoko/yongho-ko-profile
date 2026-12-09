@@ -92,9 +92,9 @@ export default function Home() {
 
           <section className="cv-sec" id="additional"><h2>Additional Experience</h2>
             <ol className="entries">
-              <li className="entry"><time>2017–2018</time><div><h3>순천향대학교 모바일 IoT 보안 학술동아리 회장</h3></div></li>
-              <li className="entry"><time>2013–2015</time><div><h3>국방부 국직CERT 정보보호병 (전문특기병)</h3></div></li>
-              <li className="entry"><time>2012–2013</time><div><h3>정보보호 전문가 교육훈련과정 수료</h3></div></li>
+              <li className="entry"><time>2017 - 2018</time><div><h3>순천향대학교 모바일 IoT 보안 학술동아리 회장</h3></div></li>
+              <li className="entry"><time>2013 - 2015</time><div><h3>국방부 국직CERT 정보보호병 (전문특기병)</h3></div></li>
+              <li className="entry"><time>2012 - 2013</time><div><h3>정보보호 전문가 교육훈련과정 수료</h3></div></li>
             </ol>
           </section>
 
