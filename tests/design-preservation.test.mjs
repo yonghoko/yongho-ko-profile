@@ -150,6 +150,14 @@ test("home research threads feature three distinct non-MDPI lead-author top-rank
   }
 });
 
+test("doctoral thesis uses the existing thesis format without a premature file link or degree award", () => {
+  const Page = loadModule("app/cv/page.tsx").default;
+  const html = renderToStaticMarkup(React.createElement(Page));
+  assert.ok(html.includes('class="thesis-link thesis-text"><span>DOCTORAL THESIS</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div>'));
+  assert.ok(html.includes("Ph.D. Candidate in Cyber Security"));
+  assert.ok(!/<a[^>]*>[^<]*<span>DOCTORAL THESIS/.test(html));
+});
+
 test("Wine Notes renders the complete 111-wine collection and original image bindings", () => {
   const { wines } = loadModule("data/wines.ts");
   const Page = loadModule("app/wine/page.tsx").default;

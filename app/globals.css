@@ -191,6 +191,7 @@ button,input{font:inherit;color:inherit}
 .thesis-link{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink-2);border-bottom:1px solid var(--line-2);padding-bottom:2px}
 .thesis-link span{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
 .thesis-link:hover{border-color:var(--clay)}
+.thesis-text{border-bottom:0}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:16px}
 .cols3 h3{margin:0 0 6px;font-size:16px;font-weight:600}
 .cols3 p{margin:0;font-size:15px;color:var(--ink-2)}
