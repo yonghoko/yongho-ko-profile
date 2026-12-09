@@ -57,7 +57,7 @@ export default function Home() {
         <div className="cv-id">
           <p className="overline">ACADEMIC CURRICULUM VITAE</p>
           <h1 id="profile">고용호 <span className="serif" lang="en">Yongho Ko</span></h1>
-          <p className="position">Ph.D. Candidate · Kookmin University</p>
+          <p className="position">Ph.D. · Kookmin University</p>
           <p className="lead">5G·6G 이동통신 보안을 중심으로 인증·키 합의 프로토콜, 정형화 검증, 양자내성암호 전환을 연구합니다. 표준 프로토콜의 보안 요구사항 분석을 실제 구현과 성능 평가로 확장합니다.</p>
           <ul className="contacts" aria-label="연락처와 외부 프로필">
             <li><a className="ext" href="mailto:koyh0911@gmail.com">koyh0911@gmail.com</a></li>
@@ -78,7 +78,7 @@ export default function Home() {
         <article>
           <section className="cv-sec" id="education"><h2>Education</h2>
             <ol className="entries">
-              <li className="entry"><span className="when">Present</span><div><h3>Ph.D. Candidate in Cyber Security</h3><p>Kookmin University, Seoul, Republic of Korea</p><small>Research: Mobile Network Security, Authentication Protocols, Formal Verification</small><div className="thesis-link thesis-text"><span>DOCTORAL THESIS</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div></div></li>
+              <li className="entry"><span className="when"></span><div><h3>Ph.D. in Cyber Security</h3><p>Kookmin University, Seoul, Republic of Korea</p><small>Research: Mobile Network Security, Authentication Protocols, Formal Verification</small><div className="thesis-link thesis-text"><span>DOCTORAL THESIS</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div></div></li>
               <li className="entry"><span className="when">Master&apos;s</span><div><h3>Information Security</h3><p>Soonchunhyang University, Asan, Republic of Korea</p><small>Research: UAV Security and Authentication Protocols</small><a className="thesis-link" href={`${assetPrefix}/theses/espmu-efficient-security-protocol-military-uav.pdf`} target="_blank" rel="noreferrer"><span>MASTER&apos;S THESIS</span>미래전에 대비한 군수분야 UAV 환경을 위한 효율적인 보안 프로토콜 연구 ↗</a></div></li>
               <li className="entry"><span className="when">Bachelor&apos;s</span><div><h3>Information Security</h3><p>Soonchunhyang University, Asan, Republic of Korea</p><small>Research: Embedded Network Security, Firmware Reverse Engineering, and Digital Forensics</small><a className="thesis-link" href={`${assetPrefix}/papers/internet-router-firmware-update-vulnerability-analysis.pdf`} target="_blank" rel="noreferrer"><span>BACHELOR&apos;S THESIS</span>인터넷 공유기 펌웨어 업데이트 취약점 분석 ↗</a></div></li>
             </ol>
