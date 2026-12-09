@@ -184,6 +184,8 @@ button,input{font:inherit;color:inherit}
 .entry{display:grid;grid-template-columns:116px 1fr;gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}
 .entry:last-child{border-bottom:1px solid var(--line)}
 .entry time,.entry .when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+#experience .entry{grid-template-columns:max-content minmax(0,1fr)}
+#experience .entry time{white-space:nowrap}
 .entry h3{margin:0;font-size:17px;font-weight:600;line-height:1.5}
 .entry p{margin:2px 0 0;color:var(--ink-2);font-size:15px}
 .entry small{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.6}
@@ -404,6 +406,7 @@ html.lock,html.lock body{overflow:hidden}
   .pub,.publication-record{grid-template-columns:1fr;gap:2px}
   .pub-year,.publication-number{font-size:16px}
   .entry{grid-template-columns:1fr;gap:2px}
+  #experience .entry{grid-template-columns:1fr}
   .cols3,.skills{grid-template-columns:1fr;gap:18px}
   .credential-list li{grid-template-columns:auto 1fr;gap:6px 12px}
   .credential-list li>div,.credential-list li>a,.credential-list li>strong{grid-column:1/-1}
