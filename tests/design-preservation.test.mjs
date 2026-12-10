@@ -154,7 +154,7 @@ test("doctoral thesis keeps its format without a file link and uses the requeste
   const Page = loadModule("app/cv/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
   assert.ok(html.includes('class="thesis-link thesis-text"><span>DOCTORAL THESIS</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div>'));
-  assert.ok(html.includes("Ph.D. in Cyber Security"));
+  assert.ok(html.includes('<span class="when">Ph.D.</span><div><h3>Cyber Security</h3>'));
   assert.ok(!html.includes("Ph.D. Candidate"));
   assert.ok(!html.includes('class="when">Present</span>'));
   assert.ok(!/<a[^>]*>[^<]*<span>DOCTORAL THESIS/.test(html));
