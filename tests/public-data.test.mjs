@@ -93,7 +93,21 @@ test("September additions use the supplied photos without duplicate sake or inve
     assert.ok(readFileSync(new URL(`../public${matches[0].image}`, import.meta.url)).length > 0);
     assert.equal(prefixedDrinks.find(item => item.slug === slug).image, `/yongho-ko-profile/drinks/${slug}.${extension}`);
   }
-  assert.ok(drinks.filter(item => !jpgSlugs.has(item.slug) && item.slug !== "old-smuggler-blended-scotch-whisky").every(item => item.image.endsWith(".webp")));
+  const laterJpgSlugs = new Set(["old-smuggler-blended-scotch-whisky", "original-beer-wollong-blanc", "kavalan-solist-ex-bourbon-cask", "original-beer-fedora-kolsch", "morinokura-junmai-daiginjo"]);
+  assert.ok(drinks.filter(item => !jpgSlugs.has(item.slug) && !laterJpgSlugs.has(item.slug)).every(item => item.image.endsWith(".webp")));
+});
+
+test("December four drinks have unique photos and approved descriptions without strength or sake storage age", () => {
+  const { drinks } = loadData("drinks");
+  for (const [slug, category] of [["original-beer-wollong-blanc", "맥주"], ["kavalan-solist-ex-bourbon-cask", "위스키"], ["original-beer-fedora-kolsch", "맥주"], ["morinokura-junmai-daiginjo", "사케"]]) {
+    const matches = drinks.filter(item => item.slug === slug);
+    assert.equal(matches.length, 1);
+    const item = matches[0];
+    assert.equal(item.category, category);
+    assert.equal(item.image, `/drinks/${slug}.jpg`);
+    assert.ok(readFileSync(new URL(`../public${item.image}`, import.meta.url)).length > 0);
+    assert.ok(!/도수|\d+%|3년|세 해|3-Year/.test(item.description + item.name));
+  }
 });
 
 test("pairings distinguish white Cabernet, sweet wines, and Chardonnay styles", () => {

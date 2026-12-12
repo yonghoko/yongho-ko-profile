@@ -227,11 +227,11 @@ test("wine navigation still integrates with browser Back and keyboard navigation
   assert.ok(strings.has("name") && strings.has("pairing"));
 });
 
-test("Beyond Wine preserves all 30 names, full descriptions, categories, and photos", () => {
+test("Beyond Wine preserves all 34 names, full descriptions, categories, and photos", () => {
   const { drinks } = loadModule("data/drinks.ts");
   const Page = loadModule("app/wine/beyond/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
-  assert.equal(drinks.length, 30);
+  assert.equal(drinks.length, 34);
   for (const drink of drinks) {
     for (const value of [drink.name, drink.description, drink.category]) assert.ok(html.includes(escapeText(value)), `${drink.slug}: ${value}`);
     assert.ok(html.includes(`src="${escapeText(drink.image)}"`), drink.slug);

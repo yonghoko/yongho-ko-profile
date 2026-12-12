@@ -19,6 +19,34 @@ const drink = (
 
 export const drinks: DrinkNote[] = [
   drink(
+    "original-beer-wollong-blanc",
+    "Original Beer Company Wollong Blanc",
+    "맥주",
+    "오렌지 껍질의 산뜻한 향과 은은한 향신료가 어우러지는 밀맥주. 가벼운 몸집에 부드러운 끝맛이라, 볕 좋은 오후의 식탁에 놓고 싶은 한 병.",
+    "jpg",
+  ),
+  drink(
+    "kavalan-solist-ex-bourbon-cask",
+    "Kavalan Solist ex-Bourbon Cask",
+    "위스키",
+    "바닐라와 코코넛 사이로 열대과일 향이 피어나는 카발란. 달콤한 향을 따라가다 보면 오크의 알싸함이 고개를 내민다. 작은 잔에 조금씩 따라 천천히 들여다보고 싶은 위스키.",
+    "jpg",
+  ),
+  drink(
+    "original-beer-fedora-kolsch",
+    "Original Beer Company Fedora Kölsch",
+    "맥주",
+    "서양배와 사과를 닮은 은은한 향, 그 뒤를 받치는 보리의 고소함. 화려하게 치장하기보다 깔끔한 끝맛으로 이어지는 쾰시. 갓 튀긴 음식 한 접시를 곁들이면 좋겠다.",
+    "jpg",
+  ),
+  drink(
+    "morinokura-junmai-daiginjo",
+    "Morinokura Junmai Daiginjo",
+    "사케",
+    "짙은 초록빛 병에 금빛 글씨가 차분하게 내려앉은 모리노쿠라. 정갈하게 차린 음식 곁에 놓고, 서두르지 않고 한 잔씩 나누고 싶은 사케.",
+    "jpg",
+  ),
+  drink(
     "ballantines-30",
     "Ballantine’s 30 Year Old",
     "위스키",
