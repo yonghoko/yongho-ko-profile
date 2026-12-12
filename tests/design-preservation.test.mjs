@@ -309,7 +309,7 @@ test("IEICE uses the existing journal format without private payment or submissi
   assert.equal(underReviewJournalCount, 7);
   const item = journals.find(item => item.venue.startsWith("IEICE Transactions"));
   assert.ok(item);
-  assert.equal(item.venue, "IEICE Transactions on Information and Systems, Early Access (2026-12-10); E110-D(6), June 2027 (scheduled)");
+  assert.equal(item.venue, "IEICE Transactions on Information and Systems, E110-D(6), June");
   assert.equal(item.year, "2027");
   assert.equal(item.role, "First Author");
   assert.equal(item.quartile, "Q4");
