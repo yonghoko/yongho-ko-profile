@@ -309,11 +309,11 @@ test("IEICE uses the existing journal format without private payment or submissi
   assert.equal(underReviewJournalCount, 7);
   const item = journals.find(item => item.venue.startsWith("IEICE Transactions"));
   assert.ok(item);
-  assert.equal(item.venue, "IEICE Transactions on Information and Systems, E110-D(6), June, Early Access");
-  assert.equal(item.year, "2027");
+  assert.equal(item.venue, "IEICE Transactions on Information and Systems, Early Access (2026-12-10); E110-D(6), June 2027 (scheduled)");
+  assert.equal(item.year, "2026");
   assert.equal(item.role, "First Author");
   assert.equal(item.quartile, "Q4");
-  assert.equal(item.href, "");
+  assert.equal(item.href, "https://www.jstage.jst.go.jp/article/transinf/advpub/0/advpub_2026NXL0003/_article/-char/en");
   assert.deepEqual(Object.keys(item).sort(), ["href", "quartile", "role", "title", "venue", "year"]);
   for (const pagePath of ["app/page.tsx", "app/cv/page.tsx"]) {
     const Page = loadModule(pagePath).default;
@@ -325,8 +325,8 @@ test("IEICE uses the existing journal format without private payment or submissi
   const { PublicationItem } = loadModule("app/cv/publication-list.tsx");
   const record = renderToStaticMarkup(React.createElement(PublicationItem, {item}));
   assert.ok(record.includes('<li class="pub">'));
-  assert.ok(record.includes('<h3>' + escapeText(item.title) + '</h3>'));
-  assert.ok(!record.includes('<a '));
+  assert.ok(record.includes('<h3><a href="' + item.href + '" target="_blank" rel="noreferrer">' + escapeText(item.title) + '</a></h3>'));
+  assert.equal((record.match(/<a /g) || []).length, 1);
   assert.ok(record.includes('quartile-badge'));
   const CV = loadModule("app/cv/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(CV));
