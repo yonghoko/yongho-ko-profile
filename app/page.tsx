@@ -40,11 +40,11 @@ export default function Home() {
     <section className="hero wrap" aria-labelledby="who" id="main-content" tabIndex={-1}>
       <div className="hero-grid">
         <div>
-          <p className="affil"><span>RESEARCHER</span><span>MOBILE NETWORK SECURITY</span></p>
+          
           <h1 className="name" id="who">고용호<span className="serif" lang="en">Yongho Ko</span></h1>
-          <p className="position">Ph.D. Candidate · Kookmin University</p>
+          <p className="position">Ph.D. · Kookmin University</p>
           <p className="lead">주요 연구 분야는 5G·6G 이동통신 보안, 인증·키 합의 프로토콜, 정형화 검증, 양자내성암호 전환입니다.</p>
-          <p className="career"><span>PROFESSIONAL EXPERIENCE</span><span>제주국제자유도시개발센터(JDC) 대리 · 2020–2023</span></p>
+          <p className="career"><span>Experience</span><span>제주국제자유도시개발센터(JDC) 대리 · 2020–2023</span></p>
           <div className="home-links"><Link className="more" href="/cv">Academic CV 보기 →</Link><Link className="more" href="/projects">연구 프로젝트 보기 →</Link></div>
           <ul className="contacts" aria-label="연락처와 외부 프로필">
             <li><a href="mailto:koyh0911@gmail.com">koyh0911@gmail.com</a></li>
@@ -65,7 +65,7 @@ export default function Home() {
 
     <section className="split wrap" aria-labelledby="academic-h">
       <div className="split-head">
-        <p className="overline">RESEARCH</p>
+        
         <h2 id="academic-h">Academic Profile</h2>
       </div>
       <div className="section-body">
@@ -82,7 +82,7 @@ export default function Home() {
 
     <section className="split wrap" aria-labelledby="projects-h">
       <div className="split-head">
-        <p className="overline">PROJECTS</p>
+        
         <h2 id="projects-h">Research Projects</h2>
         <p>2026년의 과제 · 국민대학교 박사과정 중 참여</p>
       </div>
@@ -109,7 +109,7 @@ export default function Home() {
 
     <section className="split wrap" aria-labelledby="wine-h">
       <div className="split-head">
-        <p className="overline">PERSONAL NOTES</p>
+        
         <h2 id="wine-h">Wine Notes</h2>
       </div>
       <div className="off">

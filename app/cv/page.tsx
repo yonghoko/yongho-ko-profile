@@ -55,7 +55,7 @@ export default function Home() {
     <div className="wrap" id="main-content" tabIndex={-1}>
       <header className="page-head cv-head">
         <div className="cv-id">
-          <p className="overline">ACADEMIC CURRICULUM VITAE</p>
+          
           <h1 id="profile">고용호 <span className="serif" lang="en">Yongho Ko</span></h1>
           <p className="position">Ph.D. · Kookmin University</p>
           <p className="lead">5G·6G 이동통신 보안을 중심으로 인증·키 합의 프로토콜, 정형화 검증, 양자내성암호 전환을 연구합니다. 표준 프로토콜의 보안 요구사항 분석을 실제 구현과 성능 평가로 확장합니다.</p>
@@ -78,15 +78,15 @@ export default function Home() {
         <article>
           <section className="cv-sec" id="education"><h2>Education</h2>
             <ol className="entries">
-              <li className="entry"><span className="when">Ph.D.</span><div><h3>Cyber Security</h3><p>Kookmin University, Seoul, Republic of Korea</p><small>Research: Mobile Network Security, Authentication Protocols, Formal Verification</small><div className="thesis-link thesis-text"><span>DOCTORAL THESIS</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div></div></li>
-              <li className="entry"><span className="when">Master&apos;s</span><div><h3>Information Security</h3><p>Soonchunhyang University, Asan, Republic of Korea</p><small>Research: UAV Security and Authentication Protocols</small><a className="thesis-link" href={`${assetPrefix}/theses/espmu-efficient-security-protocol-military-uav.pdf`} target="_blank" rel="noreferrer"><span>MASTER&apos;S THESIS</span>미래전에 대비한 군수분야 UAV 환경을 위한 효율적인 보안 프로토콜 연구 ↗</a></div></li>
-              <li className="entry"><span className="when">Bachelor&apos;s</span><div><h3>Information Security</h3><p>Soonchunhyang University, Asan, Republic of Korea</p><small>Research: Embedded Network Security, Firmware Reverse Engineering, and Digital Forensics</small><a className="thesis-link" href={`${assetPrefix}/papers/internet-router-firmware-update-vulnerability-analysis.pdf`} target="_blank" rel="noreferrer"><span>BACHELOR&apos;S THESIS</span>인터넷 공유기 펌웨어 업데이트 취약점 분석 ↗</a></div></li>
+              <li className="entry"><span className="when">Ph.D.</span><div><h3>Cyber Security</h3><p>Kookmin University, Seoul, Republic of Korea</p><small>Research: Mobile Network Security, Authentication Protocols, Formal Verification</small><div className="thesis-link thesis-text"><span>Doctoral thesis</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div></div></li>
+              <li className="entry"><span className="when">Master&apos;s</span><div><h3>Information Security</h3><p>Soonchunhyang University, Asan, Republic of Korea</p><small>Research: UAV Security and Authentication Protocols</small><a className="thesis-link" href={`${assetPrefix}/theses/espmu-efficient-security-protocol-military-uav.pdf`} target="_blank" rel="noreferrer"><span>Master&apos;s thesis</span>미래전에 대비한 군수분야 UAV 환경을 위한 효율적인 보안 프로토콜 연구 ↗</a></div></li>
+              <li className="entry"><span className="when">Bachelor&apos;s</span><div><h3>Information Security</h3><p>Soonchunhyang University, Asan, Republic of Korea</p><small>Research: Embedded Network Security, Firmware Reverse Engineering, and Digital Forensics</small><a className="thesis-link" href={`${assetPrefix}/papers/internet-router-firmware-update-vulnerability-analysis.pdf`} target="_blank" rel="noreferrer"><span>Bachelor&apos;s thesis</span>인터넷 공유기 펌웨어 업데이트 취약점 분석 ↗</a></div></li>
             </ol>
           </section>
 
           <section className="cv-sec" id="experience"><h2>Professional Experience</h2>
             <ol className="entries">
-              <li className="entry"><time>2020.06 - 2023.08</time><div><span className="organization-type">PUBLIC ENTERPRISE</span><h3>제주국제자유도시개발센터 (JDC)</h3><p>대리 · 국토교통부 산하 공기업</p></div></li>
+              <li className="entry"><time>2020.06 - 2023.08</time><div><h3>제주국제자유도시개발센터 (JDC)</h3><p>대리 · 국토교통부 산하 공기업</p></div></li>
             </ol>
           </section>
 
@@ -109,7 +109,7 @@ export default function Home() {
           <section className="cv-sec" id="publications"><h2>SCI Journal Articles <small><a className="ext" href="https://scholar.google.co.kr/citations?user=dybtsxwAAAAJ" target="_blank" rel="noreferrer">Google Scholar에서 전체 보기</a></small></h2>
             <JournalArticles items={journalArticles} />
             <p className="meta">JCR Rank: 게재 시점 기준</p>
-            <p className="under-review"><span>UNDER REVIEW</span> SCI(E) 논문 {underReviewJournalCount}편 심사 중</p>
+            <p className="under-review">SCI(E) 논문 {underReviewJournalCount}편 심사 중</p>
           </section>
 
           <section className="cv-sec" id="scopus"><h2>SCOPUS Papers</h2>

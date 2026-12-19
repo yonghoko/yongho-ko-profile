@@ -14,7 +14,7 @@ export default function BeyondWinePage() {
       <SiteHeader />
       <div className="wrap" id="main-content" tabIndex={-1}>
         <header className="page-head">
-          <p className="overline">AN OCCASIONAL DETOUR</p>
+          
           <h1>Beyond Wine</h1>
           <p className="lead">와인 밖에서 만난 술과 그날의 인상을 자유롭게 기록합니다.</p>
           <Link className="more beyond-return" href="/wine">← Wine Notes</Link>

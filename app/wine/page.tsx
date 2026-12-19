@@ -32,7 +32,7 @@ function WineDetail({wine,onClose,onPrevious,onNext,position,total}:{wine:WineNo
     <div className="wd-img"><img src={wine.image} alt={`${wine.name} 사진`}/></div>
     <div className="wd-body">
       <button className="wd-close" type="button" onClick={onClose} aria-label="닫기 (Esc)" ref={closeRef}>×</button>
-      <p className="overline">TASTING NOTE</p><h2>{wine.name}</h2>
+      <h2>{wine.name}</h2>
       {subtitle&&<p className="wd-sub">{subtitle}</p>}
       <dl>{vintage&&<><dt>빈티지</dt><dd>{vintage}</dd></>}{wine.producer&&<><dt>생산자</dt><dd>{wine.producer}</dd></>}{(wine.country||wine.region)&&<><dt>산지</dt><dd>{[wine.country,wine.region].filter(Boolean).join(" · ")}</dd></>}{wine.grapes&&<><dt>품종</dt><dd>{wine.grapes.join(", ")}</dd></>}{wine.price&&<><dt>가격</dt><dd>{wine.price}</dd></>}{wine.aromas&&<><dt>향</dt><dd>{wine.aromas.join(", ")}</dd></>}{wine.palate&&<><dt>맛</dt><dd>{wine.palate}</dd></>}{wine.body&&<><dt>바디</dt><dd><Scale value={wine.body}/></dd></>}{wine.acidity&&<><dt>산도</dt><dd><Scale value={wine.acidity}/></dd></>}{wine.tannin&&<><dt>타닌</dt><dd><Scale value={wine.tannin}/></dd></>}{wine.pairings?.length ? <><dt>추천 페어링</dt><dd>{wine.pairings.join(", ")}</dd></> : null}</dl>
       {wine.oneLine&&<blockquote>“{wine.oneLine}”</blockquote>}
@@ -75,7 +75,7 @@ export default function WinePage(){
   return <main id="top"><SiteHeader />
   <div className="wrap" id="main-content" tabIndex={-1}>
     <header className="page-head">
-      <p className="overline">WINE TASTING ARCHIVE</p>
+      
       <h1>Wine Notes</h1>
       <p className="lead wine-intro">와인의 향과 맛, 인상 깊었던 순간을 담은 사진과 테이스팅 노트{" "}<Link href="/wine/beyond">그리고 약간의 일탈 →</Link></p>
     </header>

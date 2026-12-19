@@ -38,7 +38,7 @@ export default function ProjectsPage() {
 
     <div className="wrap" id="main-content" tabIndex={-1}>
       <header className="page-head">
-        <p className="overline">RESEARCH EXPERIENCE</p>
+        
         <h1>Research Projects</h1>
         <p className="lead">학사과정부터 박사과정까지 참여한 연구 프로젝트를 과정별로 기록했습니다. 동일 과제는 연차와 단계에 따라 각각의 참여 이력으로 구분했습니다.</p>
         <dl className="proj-summary">{summary.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
 
       <section className="split" aria-labelledby="records-h">
         <div className="split-head">
-          <p className="overline">PROJECT RECORDS</p>
+          
           <h2 id="records-h">전체 참여 이력<span className="serif" lang="en">All records</span></h2>
           <p>번호는 원본 기록 순서입니다.</p>
         </div>

@@ -12,7 +12,7 @@ export default function PublicationsPage() {
       <SiteHeader />
       <div className="wrap" id="main-content" tabIndex={-1}>
         <header className="page-head">
-          <p className="overline">RESEARCH OUTPUT</p>
+          
           <h1>Conference Papers &amp; Presentations</h1>
           <p className="lead">
             국내외 학술대회 발표 및 비SCI 논문 전체 목록입니다. DOI가 발급된

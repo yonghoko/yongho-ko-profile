@@ -18,7 +18,7 @@ export function SiteHeader() {
       <div className="wrap">
         <Link className="wordmark" href="/" aria-label="Yong9 홈">
           <b>Yong<i>9</i></b>
-          <span>MOBILE SECURITY RESEARCHER</span>
+          
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           {links.map(link => <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</Link>)}

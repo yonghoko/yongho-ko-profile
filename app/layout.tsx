@@ -19,6 +19,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       {/* Bundled Noto Sans KR Variable + Newsreader Variable. The stylesheet uses
           relative url()s, so it keeps resolving under a GitHub Pages basePath. */}
       <link rel="stylesheet" href={`${assetPrefix}/fonts/fonts.css`} />
+      {/* Pretendard (SIL OFL 1.1) for all Korean/Latin body text. */}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     </head>
     <body>{children}</body>
   </html>;
