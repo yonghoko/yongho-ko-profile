@@ -95,7 +95,7 @@ export default function Home() {
 
     <section className="split wrap" aria-labelledby="path-h">
       <div className="split-head">
-        <h2 id="path-h">걸어온 길<span className="serif" lang="en">Path so far</span></h2>
+        <h2 id="path-h">Path so far</h2>
       </div>
       <ol className="path">
         <li><time>2013–2015</time><b>국방부 국직CERT 정보보호병</b><span>전문특기병. 앞서 2012–2013 정보보호 전문가 교육훈련과정 수료</span></li>
