@@ -66,6 +66,7 @@ test("home preserves B timeline, contacts, research references and all seven 202
   assert.ok(!html.includes("SCI 저널 논문 17편 가운데 제1저자 논문 4편."));
   const timeline = html.match(/<ol class="path">([\s\S]*?)<\/ol>/)?.[1];
   assert.ok(timeline);
+  assert.ok(timeline.includes("<time>2020–2023</time>"));
   assert.equal((timeline.match(/<li[ >]/g) || []).length, 7);
   for (const text of ["국직CERT", "학사", "석사", "2017–2018", "제주국제자유도시개발센터", "국민대학교 사이버보안학과", "국민대학교 선임연구원"]) assert.ok(timeline.includes(text));
   for (const href of ["mailto:koyh0911@gmail.com", "https://github.com/yonghoko/ProVerif"]) assert.ok(html.includes(`href="${href}"`));
@@ -156,7 +157,10 @@ test("doctoral thesis keeps its format without a file link and uses the requeste
   assert.ok(html.includes('class="thesis-link thesis-text"><span>Doctoral thesis</span>차세대 이동통신을 위한 6G-AKA: 정책 기반 인증 및 키 합의 프레임워크의 설계와 보안성 검증</div>'));
   assert.ok(html.includes('<span class="when">Ph.D.</span><div><h3>Cyber Security</h3>'));
   assert.ok(!html.includes("Ph.D. Candidate"));
-  assert.ok(!html.includes('class="when">Present</span>'));
+  const education = html.match(/id="education">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(education && !education.includes('class="when">Present</span>'));
+  const experience = html.match(/id="experience">([\s\S]*?)<\/section>/)?.[1];
+  assert.match(experience, /Present.*ACADEMIC RESEARCH.*국민대학교.*선임연구원 \(Postdoctoral Researcher\).*2020\.06 - 2023\.08.*PUBLIC ENTERPRISE.*JDC/s);
   assert.ok(!/<a[^>]*>[^<]*<span>Doctoral thesis/.test(html));
 });
 
