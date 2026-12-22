@@ -184,7 +184,7 @@ button,input{font:inherit;color:inherit}
 .entry{display:grid;grid-template-columns:116px 1fr;gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}
 .entry:last-child{border-bottom:1px solid var(--line)}
 .entry time,.entry .when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
-#experience .entries{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:22px}
+#experience .entries{display:grid;grid-template-columns:minmax(116px,max-content) minmax(0,1fr);column-gap:22px}
 #experience .entry{grid-column:1/-1;grid-template-columns:subgrid}
 #experience .entry time{white-space:nowrap}
 .entry h3{margin:0;font-size:17px;font-weight:600;line-height:1.5}
