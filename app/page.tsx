@@ -103,7 +103,8 @@ export default function Home() {
         <li><time>2017–2018</time><b>모바일 IoT 보안 학술동아리 회장</b><span>순천향대학교</span></li>
         <li><span className="path-period">석사</span><b>순천향대학교 정보보호학과</b><span>UAV 보안과 인증 프로토콜</span></li>
         <li><time>2020.06–2023.08</time><b>제주국제자유도시개발센터 대리</b><span>JDC · 국토교통부 산하 공기업</span></li>
-        <li className="is-now"><span className="path-period">현재</span><b>국민대학교 사이버보안학과 박사과정</b><span>이동통신 보안, 인증 프로토콜, 정형화 검증</span></li>
+        <li><span className="path-period">박사</span><b>국민대학교 사이버보안학과</b><span>이동통신 보안, 인증 프로토콜, 정형화 검증</span></li>
+        <li className="is-now"><span className="path-period">현재</span><b>국민대학교 선임연구원</b></li>
       </ol>
     </section>
 

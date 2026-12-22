@@ -66,8 +66,8 @@ test("home preserves B timeline, contacts, research references and all seven 202
   assert.ok(!html.includes("SCI 저널 논문 17편 가운데 제1저자 논문 4편."));
   const timeline = html.match(/<ol class="path">([\s\S]*?)<\/ol>/)?.[1];
   assert.ok(timeline);
-  assert.equal((timeline.match(/<li[ >]/g) || []).length, 6);
-  for (const text of ["국직CERT", "학사", "석사", "2017–2018", "제주국제자유도시개발센터", "사이버보안학과 박사과정"]) assert.ok(timeline.includes(text));
+  assert.equal((timeline.match(/<li[ >]/g) || []).length, 7);
+  for (const text of ["국직CERT", "학사", "석사", "2017–2018", "제주국제자유도시개발센터", "국민대학교 사이버보안학과", "국민대학교 선임연구원"]) assert.ok(timeline.includes(text));
   for (const href of ["mailto:koyh0911@gmail.com", "https://github.com/yonghoko/ProVerif"]) assert.ok(html.includes(`href="${href}"`));
   const currentProjects = loadModule("data/projects.ts").projects.filter(item => {
     const [start, end = start] = item.years.split(" ~ ").map(Number);
