@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppointmentPeriod } from "../appointment-period";
 import { SiteFooter, SiteHeader } from "../site-header";
 import { selectedConferencePublications } from "../../data/conference-publications";
 import { JournalArticles, PublicationItem, type JournalArticle } from "./publication-list";
@@ -86,7 +87,7 @@ export default function Home() {
 
           <section className="cv-sec" id="experience"><h2>Professional Experience</h2>
             <ol className="entries">
-              <li className="entry"><span className="when">Present</span><div><span className="organization-type">ACADEMIC RESEARCH</span><h3>국민대학교</h3><p>선임연구원 (Postdoctoral Researcher)</p></div></li>
+              <li className="entry"><AppointmentPeriod upcoming="2027.03 (예정)" current="2027.03 - Present" /><div><span className="organization-type">ACADEMIC RESEARCH</span><h3>국민대학교</h3><p>선임연구원 (Postdoctoral Researcher)</p></div></li>
               <li className="entry"><time>2020.06 - 2023.08</time><div><span className="organization-type">PUBLIC ENTERPRISE</span><h3>제주국제자유도시개발센터 (JDC)</h3><p>대리 · 국토교통부 산하 공기업</p></div></li>
             </ol>
           </section>

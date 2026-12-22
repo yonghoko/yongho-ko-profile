@@ -160,7 +160,7 @@ test("doctoral thesis keeps its format without a file link and uses the requeste
   const education = html.match(/id="education">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(education && !education.includes('class="when">Present</span>'));
   const experience = html.match(/id="experience">([\s\S]*?)<\/section>/)?.[1];
-  assert.match(experience, /Present.*ACADEMIC RESEARCH.*국민대학교.*선임연구원 \(Postdoctoral Researcher\).*2020\.06 - 2023\.08.*PUBLIC ENTERPRISE.*JDC/s);
+  assert.match(experience, /2027\.03 \(예정\).*ACADEMIC RESEARCH.*국민대학교.*선임연구원 \(Postdoctoral Researcher\).*2020\.06 - 2023\.08.*PUBLIC ENTERPRISE.*JDC/s);
   assert.ok(!/<a[^>]*>[^<]*<span>Doctoral thesis/.test(html));
 });
 
