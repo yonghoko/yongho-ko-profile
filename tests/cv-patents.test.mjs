@@ -31,6 +31,12 @@ test("the US patent entry is untouched", () => {
   assert.ok(item.includes("Method for verifying drone included in industrial Internet of Things system, by using Petri-net modeling ↗"));
 });
 
-test("patent counts in the section note are unchanged", () => {
-  assert.ok(source.includes("미국 등록특허 1 · 국내 등록특허 2 · 국내 출원특허 1 · 표준 1"));
+test("the new application appears once, without a speculative link", () => {
+  assert.equal(source.split("10-2026-0272223").length, 2);
+  assert.equal(entry("10-2026-0272223"), "<strong>EAP-OCRA 기반 정책 적응형 5G 2차 인증 장치 및 방법</strong>");
+});
+
+test("the two pending applications are separate from granted patents", () => {
+  assert.equal(source.match(/credential-badge pending/g)?.length, 2);
+  assert.ok(source.includes("미국 등록특허 1 · 국내 등록특허 2 · 국내 출원특허 2 · 표준 1"));
 });
