@@ -164,11 +164,11 @@ test("doctoral thesis keeps its format without a file link and uses the requeste
   assert.ok(!/<a[^>]*>[^<]*<span>Doctoral thesis/.test(html));
 });
 
-test("Wine Notes renders the complete 111-wine collection and original image bindings", () => {
+test("Wine Notes renders the complete 112-wine collection and original image bindings", () => {
   const { wines } = loadModule("data/wines.ts");
   const Page = loadModule("app/wine/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Page));
-  assert.equal(wines.length, 111);
+  assert.equal(wines.length, 112);
   for (const wine of wines) {
     assert.ok(html.includes(escapeText(wine.name)), `Missing wine name: ${wine.name}`);
     assert.ok(html.includes(`src="${escapeText(wine.image)}"`), `Missing wine photo: ${wine.name}`);
